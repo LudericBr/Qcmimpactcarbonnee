@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM Impact carbone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and precise
+   IDEA a server rack faceplate: dark carbon band, cold-aisle blue and hot-aisle orange as the two working colours
+   PICTURE the question card itself, large, with its figures (aisles, GPU power curves) drawn inline
+   COLOUR white / carbon #111418, cold blue #1f6bff, hot orange #ff4f00, green and red only for right and wrong
+   TYPE Space Grotesk 700 titles + Inter text
+   LAYOUT laptop: setup card left, list notes right; quiz: one centred column 760px; phone: stacked */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#111418;--mut:#56606b;--line:#e2e5e9;--panel:#f3f5f7;--cold:#1f5fe6;--hot:#e64600;--ok:#0a7f45;--bad:#c42323;--okbg:#e7f6ee;--badbg:#fdeaea;--warnbg:#fff3e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111316;--ink:#eceff2;--mut:#9aa4af;--line:#2b3036;--panel:#1a1e22;--cold:#6c9dff;--hot:#ff7a3d;--ok:#3fcf85;--bad:#ff7070;--okbg:#12301f;--badbg:#3a1717;--warnbg:#33220f}}
+:root[data-theme=dark]{--bg:#111316;--ink:#eceff2;--mut:#9aa4af;--line:#2b3036;--panel:#1a1e22;--cold:#6c9dff;--hot:#ff7a3d;--ok:#3fcf85;--bad:#ff7070;--okbg:#12301f;--badbg:#3a1717;--warnbg:#33220f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+button,select{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,label:focus-within{outline:3px solid var(--cold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#111418;color:#eef1f4;border-bottom:6px solid transparent;border-image:linear-gradient(90deg,#1f5fe6 0 50%,#ff4f00 50% 100%) 1}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:18px}
+.top h1{font-size:clamp(22px,3vw,30px)}
+.top p{margin:2px 0 0;color:#aeb7c1;font-size:14px}
+.leds{display:flex;gap:6px;margin-left:auto}
+.leds i{width:10px;height:10px;border-radius:50%;background:#2bd17e;box-shadow:0 0 6px #2bd17e}
+.leds i:nth-child(2){background:#1f6bff;box-shadow:0 0 6px #1f6bff}.leds i:nth-child(3){background:#ff4f00;box-shadow:0 0 6px #ff4f00}
+</style>
+<header class="top"><div class="wrap">
+  <div><h1>QCM Impact carbone du numérique</h1><p>BUT 3 R&amp;T · révision du DS « Parlons numérique responsable » (M. Lance)</p></div>
+  <div class="leds" aria-hidden="true"><i></i><i></i><i></i></div>
+</div></header>
+
+<style>
+.home{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding-block:28px 48px}
+@media(max-width:860px){.home{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h2{font-size:24px;margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 16px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.stats div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center}
+.stats b{display:block;font:700 24px/1.1 "Space Grotesk",sans-serif}
+.stats span{font-size:13px;color:var(--mut)}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+fieldset{border:0;margin:0 0 16px;padding:0}
+legend{font-weight:600;margin-bottom:8px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px;user-select:none}
+.chip input{accent-color:var(--cold);width:18px;height:18px;margin:0}
+.chip:has(input:checked){border-color:var(--cold);background:color-mix(in srgb,var(--cold) 10%,var(--bg))}
+.chip small{color:var(--mut)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.row label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+select{min-height:44px;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.btn{min-height:46px;padding:10px 20px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:#111418;color:#fff;border-color:#111418}
+:root[data-theme=dark] .btn.main{background:#eceff2;color:#111418;border-color:#eceff2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.main{background:#eceff2;color:#111418;border-color:#eceff2}}
+.btn.main:disabled{opacity:.4;cursor:not-allowed}
+.btn.small{min-height:40px;padding:6px 12px;font-size:14px}
+.go{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.go .btn.main{flex:1 1 220px}
+.hint{font-size:13px;color:var(--mut);margin:10px 0 0}
+.notes h2{font-size:22px;margin-bottom:4px}
+.notes ol{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.notes li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start}
+.notes li .n{font:700 15px/1.4 "Space Grotesk",sans-serif;color:var(--mut);min-width:1.6em}
+.notes li b{font-weight:600}
+.notes li p{grid-column:2;margin:0;font-size:14px;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.tag.w{background:var(--warnbg);color:var(--hot)}
+.tag.c{background:var(--okbg);color:var(--ok)}
+</style>
+<div id="nojs" class="wrap" style="padding-top:20px"><div class="card" style="border-color:#e64600"><b>Le quiz ne démarre pas ?</b> L'aperçu de fichiers de l'iPhone (app Fichiers, Mail, WhatsApp…) n'exécute pas le JavaScript. Ouvre plutôt le lien du quiz dans Safari, ou ouvre ce fichier depuis un ordinateur.</div></div>
+<main id="home" class="wrap home">
+  <section class="card" aria-labelledby="h-setup">
+    <h2 id="h-setup">Lancer une session</h2>
+    <p class="lead">Le DS se passe sur Moodle : 20 questions en 20 minutes, tirées au hasard d'un pool, avec points négatifs et sans retour arrière. Le mode « Examen blanc » reproduit ces conditions.</p>
+    <div class="stats" id="stats"></div>
+    <fieldset><legend>Questions à inclure</legend>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" id="f-essai" checked> Vues au 1er essai <small id="n-essai"></small></label>
+        <label class="chip"><input type="checkbox" id="f-plus" checked> Entraînement complémentaire <small id="n-plus"></small></label>
+        <label class="chip"><input type="checkbox" id="f-rev"> À revoir / ratées <small id="n-rev"></small></label>
+      </div>
+    </fieldset>
+    <div class="row">
+      <label>Thème<select id="f-th"></select></label>
+      <label>Mode<select id="f-mode"><option value="train">Entraînement (correction immédiate)</option><option value="exam">Examen blanc (20 q · 20 min)</option></select></label>
+      <label>Nombre<select id="f-n"><option value="0">Toutes</option><option value="10">10</option><option value="20" selected>20</option><option value="30">30</option></select></label>
+      <label>Mauvaise réponse<select id="f-pen"><option value="0">0 point</option><option value="0.25" selected>−0,25 point</option><option value="0.5">−0,5 point</option><option value="1">−1 point</option></select></label>
+    </div>
+    <div class="go">
+      <button class="btn main" id="start">Commencer</button>
+      <button class="btn small" id="reset-rev">Vider « à revoir »</button>
+    </div>
+    <p class="hint" id="pool-hint"></p>
+    <p class="hint">Les points négatifs s'appliquent dans les deux modes et sont retirés du score en direct et de la note finale. Le barème exact n'est pas précisé dans le cours : −0,25 est une hypothèse, choisis « 0 point » pour t'entraîner sans pénalité.</p>
+  </section>
+
+  <section class="card notes" aria-labelledby="h-notes">
+    <h2 id="h-notes">Tes 15 notes du 1er essai</h2>
+    <p class="lead">Chaque note est devenue au moins une question. En orange, les notes incomplètes ou ambiguës : lis la remarque et ajuste si ton cours dit autre chose.</p>
+    <ol id="notes"></ol>
+  </section>
+</main>
+
+<style>
+.quiz{max-width:800px;margin:0 auto;padding:22px max(16px,4vw) 56px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--line)}
+.bar .pos{font:700 16px "Space Grotesk",sans-serif;white-space:nowrap}
+.prog{height:8px;background:var(--panel);border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cold),var(--hot));transition:width .3s}
+.live{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.live.low{color:var(--bad)}
+.qcard{margin-top:18px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.meta span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--mut)}
+.meta .essai{color:var(--hot);border-color:color-mix(in srgb,var(--hot) 40%,var(--line))}
+.qtext{font:700 clamp(21px,2.6vw,27px)/1.25 "Space Grotesk",sans-serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.qsub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.ctx{background:var(--panel);border-left:4px solid var(--cold);border-radius:0 10px 10px 0;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.fig{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 16px;padding:8px}
+.fig svg{display:block;width:100%;height:auto}
+.fig svg text{font-family:Inter,sans-serif;fill:var(--ink)}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:flex;gap:12px;align-items:flex-start;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg);transition:border-color .15s}
+.opt:hover{border-color:var(--mut)}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--cold);flex:none}
+.opt.sel{border-color:var(--cold);background:color-mix(in srgb,var(--cold) 8%,var(--bg))}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.lock{cursor:default}
+.ord{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:o}
+.ord li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 8px 8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);counter-increment:o}
+.ord li::before{content:counter(o);font:700 18px "Space Grotesk",sans-serif;color:var(--mut)}
+.ord li.good{border-color:var(--ok);background:var(--okbg)}.ord li.wrong{border-color:var(--bad);background:var(--badbg)}
+.mv{display:flex;gap:4px}
+.mv button{width:44px;height:44px;border-radius:9px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:18px}
+.mv button:disabled{opacity:.3}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.acts .btn.main{min-width:160px}
+.flag{margin-left:auto}
+.flag[aria-pressed=true]{border-color:var(--hot);color:var(--hot)}
+.fb{margin-top:18px;border-radius:12px;padding:16px 18px;border:1.5px solid}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}
+.fb.ko{background:var(--badbg);border-color:var(--bad)}
+.fb h3{font-size:20px;margin-bottom:6px}
+.fb .ans{font-weight:600;margin:0 0 8px}
+.fb p{margin:0 0 8px}
+.warn{background:var(--warnbg);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.warn b{color:var(--hot)}
+</style>
+<section id="quiz" class="quiz" hidden aria-live="polite">
+  <div class="bar"><span class="pos" id="pos"></span><div class="prog"><i id="prog"></i></div><span class="live" id="live"></span></div>
+  <article class="qcard" id="qcard"></article>
+</section>
+
+<style>
+.res{max-width:900px;margin:0 auto;padding:26px max(16px,4vw) 60px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:#111418;color:#eef1f4;border-radius:16px;padding:24px}
+.score .big{font:700 clamp(52px,9vw,84px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.score .big small{font-size:.4em;color:#aeb7c1}
+.score p{margin:4px 0 0;color:#c7cfd7}
+@media(max-width:520px){.score{grid-template-columns:minmax(0,1fr)}}
+.ths{display:grid;gap:8px;margin:22px 0}
+.th{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.th .tr{height:12px;background:var(--panel);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.th .tr i{display:block;height:100%;background:var(--cold)}
+.th .tr i.lo{background:var(--hot)}
+.th b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:520px){.th{grid-template-columns:minmax(0,1fr) 4.5em}.th .tr{grid-column:1/-1;grid-row:2}}
+.res h2{font-size:26px;margin:28px 0 10px}
+.corr{display:grid;gap:10px}
+.ci{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px}
+.ci.ko{border-left-color:var(--bad)}.ci.sk{border-left-color:var(--mut)}
+.ci h3{font:600 16px/1.35 Inter,sans-serif;letter-spacing:0;margin:0 0 6px}
+.ci p{margin:4px 0;font-size:14px}
+.ci .you{color:var(--bad)}.ci .right{color:var(--ok);font-weight:600}
+.ci .x{color:var(--mut)}
+</style>
+<section id="res" class="res" hidden>
+  <div class="score"><div class="big" id="r-big"></div><div><h2 style="margin:0;font-size:26px" id="r-title"></h2><p id="r-sub"></p></div></div>
+  <div class="ths" id="r-th"></div>
+  <div class="go">
+    <button class="btn main" id="r-again">Recommencer</button>
+    <button class="btn" id="r-wrong">Rejouer les erreurs</button>
+    <button class="btn" id="r-home">Accueil</button>
+  </div>
+  <h2>Correction détaillée</h2>
+  <label class="chip" style="margin-bottom:12px"><input type="checkbox" id="r-only"> Erreurs seulement</label>
+  <div class="corr" id="r-corr"></div>
+</section>
+
+<script>
+{
+const Q=[
+// ===== 1er essai =====
+{id:"e1",s:"essai",n:1,th:"Cycle de vie & ACV",t:"single",q:"Quel outil permet d'étudier l'empreinte environnementale d'un produit ou d'un service sur tout son cycle de vie, pour mieux le concevoir et éviter les transferts d'impacts ?",o:["L'Analyse du Cycle de Vie (ACV)","Le PUE","L'indice de réparabilité","Le bilan des émissions directes (scope 1)"],a:[0],x:"L'ACV est une méthode normalisée (ISO 14040 et 14044), multi-étapes (extraction, fabrication, transport, usage, fin de vie) et multicritères (GES, ressources, eau, toxicité…). Regarder tout le système évite de déplacer l'impact d'une étape à une autre.",w:"Ta note « DS questions lance » est ambiguë. Lance est le nom de ton enseignant (Michaël Lance), et son TD 2026 compte exactement 70 questions (Q1 à Q70), comme la banque du DS. Hypothèse la plus probable : le pool reprend le TD. J'ai mis ici la Q4 du TD ; à confirmer avec ta promo."},
+{id:"e2",s:"essai",n:2,th:"Labels & réglementation",t:"single",q:"Un écolabel de type II correspond à :",o:["Un écolabel officiel délivré par un organisme tiers indépendant (ISO 14024)","Une auto-déclaration environnementale du fabricant, sans contrôle indépendant (ISO 14021)","Un éco-profil chiffré issu d'une ACV (ISO 14025)","L'étiquette énergie européenne de A à G"],a:[1],x:"Type I : labels officiels vérifiés par un tiers (TCO, Blue Angel, Ecolabel européen). Type II : auto-déclarations (EPEAT, ECMA 370, Energy Star). Type III : éco-profils standardisés basés sur l'ACV. La déclaration ECMA du switch HPE Aruba vue en TD est de type II."},
+{id:"e3",s:"essai",n:3,th:"Ressources & métaux",t:"single",q:"Selon le cours, le tantale est-il un métal précieux ?",o:["Oui","Non, c'est une terre rare","Non, c'est un métal abondant et sans valeur"],a:[0],x:"Le cours range le tantale parmi les métaux précieux (avec l'or, l'argent, le platine, le palladium, le rhodium et le cobalt). On l'utilise dans les condensateurs des cartes électroniques. C'est aussi un minerai de conflit (avec l'étain, le tungstène, l'or et le cobalt), extrait notamment au Congo et au Rwanda. Ce n'est pas une terre rare.",w:"En chimie, les « métaux précieux » au sens strict sont l'or, l'argent et les platinoïdes. Le tantale est plutôt qualifié de métal critique ou stratégique. Mais ton cours le classe explicitement dans les métaux précieux : au DS, réponds Oui."},
+{id:"e4",s:"essai",n:4,th:"Énergie & climat",t:"single",q:"Le charbon était-il la source d'énergie primaire la plus utilisée dans le monde en 2020 ?",o:["Oui","Non, c'est le pétrole","Non, c'est le gaz","Non, c'est le nucléaire"],a:[1],x:"Mix énergétique mondial 2020 (cours) : pétrole 30 %, charbon 28 %, gaz 22 %, biomasse 10 %, nucléaire 6 %, hydroélectricité 3 %, autres renouvelables 2 %. Piège : le charbon est la 1re source de production d'électricité. Électricité ≠ énergie primaire.",w:"Si la question porte sur le mix électrique et non sur l'énergie, la réponse devient Oui (le charbon est la 1re source d'électricité). Lis bien le mot « électricité »."},
+{id:"e5",s:"essai",n:5,th:"Sobriété & bonnes pratiques",t:"single",q:"Laquelle de ces propositions n'est pas un des 5 R vus en cours ?",o:["Refuser","Reconditionner","Réparer","Réutiliser","Recycler"],a:[1],x:"Les 5 R du cours (slide « Une solution : les 5 R ») : Refuser, Réduire, Réparer, Réutiliser, Recycler. Le reconditionnement est une forme de réemploi, mais ce n'est pas un des 5 R.",w:"Ta liste citait « Reconditionner » et pas « Refuser » : ton cours dit bien Refuser. Attention aussi à la version « zéro déchet » (Refuser, Réduire, Réutiliser, Recycler, Composter), qui n'est pas celle du cours."},
+{id:"e6",s:"essai",n:6,th:"Datacenters",t:"single",fig:"aisles",q:"Vue de dessus de deux rangées de baies. Les flèches montrent le passage de l'air à travers les serveurs. Quelle est l'allée froide ?",o:["Allée A","Allée B","Allée C","Les trois sont à la même température"],a:[1],x:"L'air froid est soufflé dans l'allée froide (souvent par des dalles perforées du faux-plancher). Les serveurs l'aspirent par leur face avant et rejettent l'air chaud par l'arrière, dans les allées chaudes (A et C). Les deux rangées se font donc face par l'avant. Confiner l'allée froide ou chaude évite le mélange des flux et améliore le PUE.",w:"Le graphique de ton DS (slides 69 à 71) n'est pas dans le PDF fourni. Je l'ai reconstitué selon l'agencement standard ; vérifie le sens des flèches avec tes notes."},
+{id:"e6b",s:"essai",n:6,th:"Datacenters",t:"single",q:"Dans une baie, les ports du switch top-of-rack sont montés à l'arrière, côté câblage des serveurs. Dans quelle allée sont-ils, et quel sens de flux d'air faut-il choisir pour ce switch ?",o:["Allée froide ; air entrant côté ports","Allée chaude ; air sortant côté ports (port-side exhaust)","Allée chaude ; air entrant côté ports (port-side intake)","Peu importe, un switch chauffe trop peu pour compter"],a:[1],x:"Tout équipement doit aspirer dans l'allée froide et rejeter dans l'allée chaude. Si les ports sont à l'arrière (allée chaude), l'air doit entrer côté ventilateurs et alimentations (avant, allée froide) et sortir côté ports. Le mauvais modèle aspirerait l'air chaud : points chauds et PUE dégradé.",w:"« Côté switch » dans ta note est ambigu. J'ai pris l'interprétation la plus courante (ports à l'arrière, dans l'allée chaude)."},
+{id:"e7",s:"essai",n:7,th:"Datacenters",t:"single",q:"Un datacenter consomme 1 500 MWh par an au total, dont 1 000 MWh pour les équipements informatiques. Quel est son PUE ?",o:["0,67","1,5","2,5","500"],a:[1],x:"PUE = énergie totale du centre / énergie des équipements IT = 1 500 / 1 000 = 1,5. Le PUE vaut au moins 1 et doit tendre vers 1. 0,67 est l'inverse (DCiE = 67 %). Repères du cours : moyenne européenne 2,5 ; datacenters récents 1,67."},
+{id:"e7b",s:"essai",n:7,th:"Datacenters",t:"single",q:"Comment calcule-t-on le PUE (Power Usage Effectiveness) ?",o:["Énergie totale consommée par le centre ÷ énergie consommée par les équipements informatiques","Énergie des équipements informatiques ÷ énergie totale du centre","Énergie de refroidissement ÷ énergie informatique","Émissions de CO₂ ÷ énergie totale"],a:[0],x:"Le numérateur est l'énergie totale (IT + climatisation + pertes des onduleurs et transformateurs + éclairage), le dénominateur l'énergie de l'IT seule. Un PUE de 2 signifie qu'on dépense autant pour l'infrastructure que pour les serveurs.",w:"Ta formule « énergie datacenter / énergie équipements » est juste, à condition de mettre l'énergie TOTALE du site au numérateur."},
+{id:"e8",s:"essai",n:8,th:"Énergie & climat",t:"order",q:"Classe ces énergies selon leur part dans le mix énergétique mondial 2020, de la plus utilisée à la moins utilisée.",o:["Pétrole (30 %)","Charbon (28 %)","Gaz (22 %)","Biomasse et biocarburants (10 %)","Nucléaire (6 %)","Hydroélectricité (3 %)"],x:"Ordre du cours (source planete-energies) : pétrole 30 %, charbon 28 %, gaz 22 %, biomasse 10 %, nucléaire 6 %, hydro 3 %, autres renouvelables 2 %. Les fossiles font environ 80 % du total. En 2025, le charbon recule légèrement au profit des renouvelables.",w:"« Classement énergie » est vague. Le DS peut aussi demander un classement par intensité carbone : voir la question complémentaire dédiée (charbon > gaz > solaire > nucléaire). Les pourcentages sont affichés ici pour t'aider ; au DS ils ne le seront sans doute pas."},
+{id:"e9",s:"essai",n:9,th:"Fin de vie & DEEE",t:"single",q:"Combien d'or contient environ une tonne de DEEE, selon le cours ?",o:["2 g","20 g","200 g","2 kg"],a:[2],x:"Le cours retient 1 t de DEEE ≈ 200 g d'or, soit autant que 1 000 t de minerai. D'où l'idée de « mine urbaine ». On sait recycler l'or, l'argent et le cuivre de façon rentable, mais pas les terres rares.",w:"Le chiffre réel varie beaucoup selon le type de déchet (les cartes électroniques sont bien plus riches que l'électroménager). Retiens 200 g, la valeur du cours."},
+{id:"e10",s:"essai",n:10,th:"Ressources & métaux",t:"single",q:"Dans quel pays se trouvent les plus grandes mines de cobalt du monde ?",o:["République démocratique du Congo","Chine","Australie","Chili"],a:[0],x:"La RDC (région du Katanga, autour de Kolwezi) assure environ 70 % de la production mondiale de cobalt. Les plus grandes mines (Tenke Fungurume, Kisanfu, Mutanda) y sont, souvent exploitées par des groupes chinois ; la Chine domine le raffinage, d'où le piège. Le cours souligne le travail des enfants (40 000 selon Amnesty International) et le cobalt minerai de conflit. Les constructeurs développent des batteries sans cobalt (LFP)."},
+{id:"e11",s:"essai",n:11,th:"Cycle de vie & ACV",t:"order",q:"Remets dans l'ordre la hiérarchie des impacts du numérique, du plus impactant au moins impactant.",o:["Fabrication des équipements utilisateurs","Consommation électrique des équipements utilisateurs","Consommation électrique du réseau","Consommation électrique des centres informatiques","Fabrication des équipements réseau","Fabrication des équipements des centres informatiques (serveurs…)"],x:"Slide « Mise en perspective : hiérarchie des impacts » (GreenIT.fr). Le message clé : c'est la fabrication des terminaux qui pèse le plus. D'où le premier levier : allonger leur durée de vie.",w:"« Classement fabrication / consommation » est vague. Autre version possible : fabrication 60 à 80 % des impacts (ADEME), ou en France en 2020, 83 % des GES dus à la fabrication. Ces deux chiffres ont leur propre question."},
+{id:"e12",s:"essai",n:12,th:"Ressources & métaux",t:"single",q:"Parmi ces propositions, laquelle n'est pas une ressource abiotique ?",o:["Le cuivre","L'eau","Le bois","Le sable"],a:[2],x:"Abiotique = non vivant, présent naturellement, non produit par l'homme : eau, air, lumière du soleil, sol, minerais. Le bois vient du vivant : c'est une ressource biotique. L'exploitation massive des ressources abiotiques commence avec la révolution industrielle."},
+{id:"e13",s:"essai",n:13,th:"IA & LLM",t:"single",fig:"ai",q:"Ces deux courbes montrent la puissance consommée par des GPU. Laquelle correspond à la phase d'entraînement d'un modèle d'IA ?",o:["Courbe 1 : plateau élevé et continu pendant une longue durée","Courbe 2 : pics irréguliers au rythme des requêtes","Aucune, l'entraînement ne sollicite pas les GPU"],a:[0],x:"L'entraînement fait tourner des milliers de GPU près de 100 % pendant des semaines (BLOOM : 118 jours). L'inférence suit le rythme des requêtes, avec des pics. Une requête consomme peu, mais elles sont des milliards : environ 90 % de l'impact global d'un LLM vient de l'inférence.",w:"Je n'ai pas retrouvé le graphique exact du DS. Si les courbes montraient des phases d'apprentissage (loss qui baisse puis se stabilise), il faudrait raisonner autrement : signale-le."},
+{id:"e14",s:"essai",n:14,th:"Réseaux & terminaux",t:"single",ctx:"Extrait reformulé du chapitre « Une journée numérique responsable » (V. Courboulay), lu en TD : au réveil, le narrateur rallume sa box qu'il avait éteinte la nuit et y reconnecte son smartphone. Il récupère ses mails d'un coup et remarque qu'il ne consomme pas son forfait mobile pour les données : il passe par le Wi-Fi de sa box, qu'il sait moins impactant.",q:"D'après le texte, l'auteur est plutôt favorable à :",o:["La 4G","Le Wi-Fi de sa box","La 5G","Aucun des deux, il coupe tout"],a:[1],x:"Il privilégie le Wi-Fi. Le cours chiffre l'écart : un réseau 4G/5G consomme environ 20 fois plus qu'une connexion fixe via Wi-Fi, car le réseau cellulaire repose sur des millions d'antennes allumées en permanence.",w:"Je n'ai pas le texte exact du DS. Le chapitre de Courboulay (TD, exercice 11) contient exactement cette situation : c'est très probablement lui."},
+{id:"e15",s:"essai",n:15,th:"Réseaux & terminaux",t:"order",q:"Classe dans l'ordre croissant (du plus faible au plus fort) la part de l'impact du numérique mondial.",o:["Centres de données (10 à 15 %)","Réseaux (25 à 30 %)","Terminaux utilisateurs (plus de 50 %)"],x:"Slide « Les data centers, boucs émissaires du numérique ? » : datacenters 10 à 15 %, réseaux 25 à 30 %, terminaux plus de 50 %. Les datacenters sont très visibles mais ce sont nos équipements personnels qui pèsent le plus, surtout à cause de leur fabrication.",w:"Ta note donnait « Terminaux, Réseaux, ??? » en ordre croissant. C'est en fait l'ordre DÉCROISSANT, et le ??? est bien « Datacenters ». En croissant : Datacenters < Réseaux < Terminaux. Vérifie le sens demandé le jour J."},
+// ===== Complémentaires =====
+{id:"c1",s:"plus",th:"Ressources & métaux",t:"single",q:"« Les terres rares sont rares. » Vrai ou faux ?",o:["Vrai : on en trouve très peu sur Terre","Faux : elles sont abondantes, mais dispersées et pas sous forme métallique"],a:[1],x:"Les 17 terres rares (lanthanides, scandium, yttrium) sont abondantes, mais on n'en extrait que de petites quantités à partir d'énormes volumes de terre, avec des procédés chimiques très polluants. Métaux précieux ≠ terres rares."},
+{id:"c2",s:"plus",th:"Ressources & métaux",t:"single",q:"Lequel de ces éléments est une terre rare ?",o:["Le tantale","Le néodyme","Le cobalt","L'or"],a:[1],x:"Le néodyme (aimants des moteurs et haut-parleurs) fait partie des 17 terres rares, avec le lanthane, le cérium, le dysprosium, l'yttrium… Le tantale, le cobalt et l'or sont classés métaux précieux dans le cours."},
+{id:"c3",s:"plus",th:"Ressources & métaux",t:"multi",q:"Lesquels sont cités dans le cours comme minerais de conflit (minerais de sang) ?",o:["Étain","Tantale","Cobalt","Aluminium","Or","Silicium"],a:[0,1,2,4],x:"Le cours cite l'étain, le tungstène, le tantale, l'or et le cobalt : leur commerce finance des conflits armés, notamment au Congo. L'aluminium et le silicium n'en font pas partie."},
+{id:"c4",s:"plus",th:"Ressources & métaux",t:"single",q:"Bayan Obo, c'est :",o:["La plus vaste mine de terres rares au monde, en Chine","La plus grande mine de cobalt, en RDC","Un datacenter géant en Mongolie","Une décharge de DEEE au Ghana"],a:[0],x:"Bayan Obo (Mongolie-Intérieure, Chine) est la plus grande mine de terres rares et l'un des pires sites miniers du monde : effluents toxiques rejetés dans un bassin de retenue, eau, élevages et cultures contaminés. La décharge de DEEE au Ghana, c'est Agbogbloshie."},
+{id:"c5",s:"plus",th:"Ressources & métaux",t:"single",q:"Le « sac à dos écologique » (MIPS) d'un smartphone de 120 à 180 g représente environ :",o:["1,5 kg de matières","15 kg de matières","70 à 183 kg de matières","2 tonnes de matières"],a:[2],x:"Un smartphone a un MIPS de 500 à 1 200 : il faut 500 à 1 200 fois son poids en matières premières. Record du cours : un processeur, MIPS de 16 000 (32 kg pour 2 g)."},
+{id:"c6",s:"plus",th:"Cycle de vie & ACV",t:"single",q:"Selon l'ADEME, quelle part des impacts environnementaux d'un équipement numérique a lieu lors de sa fabrication ?",o:["10 à 20 %","30 à 40 %","60 à 80 %","Plus de 95 %"],a:[2],x:"60 à 80 % des impacts ont lieu à la fabrication (ADEME 2008). Garder ses équipements plus longtemps est donc le levier n° 1."},
+{id:"c7",s:"plus",th:"Cycle de vie & ACV",t:"single",q:"En France (2020), quelle part des émissions de GES du numérique est due à la fabrication des équipements ?",o:["17 %","50 %","83 %","99 %"],a:[2],x:"Répartition ADEME/Arcep : 83 % des GES viennent de la fabrication et 17 % de l'usage (76 % pour la seule fabrication des terminaux utilisateurs). L'électricité française étant très peu carbonée, l'usage pèse peu en GES. Pour l'énergie, c'est l'inverse : 59 % à l'usage."},
+{id:"c8",s:"plus",th:"Énergie & climat",t:"single",q:"Le numérique mondial émet, en gaz à effet de serre :",o:["Moins que l'aviation civile","Autant que l'aviation civile","Plus que l'aviation civile"],a:[2],x:"Environ 4 % des émissions mondiales de GES pour le numérique (2018, Shift Project ; 5,5 à 7 % estimés en 2025), contre environ 2,5 % pour l'aviation civile."},
+{id:"c9",s:"plus",th:"Réseaux & terminaux",t:"single",q:"En 2019, combien d'équipements numériques y avait-il en moyenne par utilisateur dans le monde ?",o:["2","4","6","8"],a:[3],x:"34 milliards d'équipements pour 4,1 milliards d'utilisateurs, soit environ 8 par personne (GreenIT.fr). Le nombre d'objets connectés explose : 1 milliard en 2010, 50 à 75 milliards attendus en 2050."},
+{id:"c10",s:"plus",th:"Cycle de vie & ACV",t:"single",q:"Que dit le paradoxe de Jevons ?",o:["Quand l'efficacité d'utilisation d'une ressource s'améliore, sa consommation totale tend à augmenter","Le nombre de transistors double tous les 2 ans","Le logiciel ralentit plus vite que le matériel n'accélère","Plus un réseau a d'utilisateurs, plus il a de valeur"],a:[0],x:"C'est le principe de l'effet rebond : le gain d'efficacité rend l'usage moins cher, donc on en fait plus. Réponse 2 : loi de Moore ; réponse 3 : loi de Wirth ; réponse 4 : loi de Metcalfe."},
+{id:"c11",s:"plus",th:"Cycle de vie & ACV",t:"single",q:"Lequel de ces exemples est un effet rebond ?",o:["Les machines virtuelles, plus efficaces, conduisent à en créer beaucoup plus, dont 20 % sont sous-utilisées","Remplacer un composant par un autre dont l'extraction pollue davantage","Imprimer recto verso","Éteindre sa box la nuit"],a:[0],x:"Le cours cite trois effets rebonds dans l'IT : la dématérialisation (qui n'a pas réduit le papier : +25 % entre 1990 et 2010), la miniaturisation et les machines virtuelles. La réponse 2 est un transfert d'impact."},
+{id:"c12",s:"plus",th:"Cycle de vie & ACV",t:"single",q:"Remplacer un matériau par un substitut dont l'extraction pollue davantage ailleurs est un exemple de :",o:["Effet rebond","Transfert d'impact","Obsolescence programmée","Greenwashing"],a:[1],x:"Un transfert d'impact déplace la pollution d'une étape du cycle de vie, d'un lieu ou d'une catégorie d'impact vers une autre. Le cours l'illustre avec les terres rares de Bayan Obo. Seule une ACV complète permet de le détecter."},
+{id:"c13",s:"plus",th:"Cycle de vie & ACV",t:"single",q:"« Le logiciel ralentit plus vite que le matériel n'accélère. » De quelle loi s'agit-il ?",o:["Loi de Moore","Loi de Wirth","Paradoxe de Jevons","Loi de Metcalfe"],a:[1],x:"La loi de Wirth explique les obésiciels : des logiciels toujours plus gourmands qui rendent les appareils obsolètes. Le cours cite une RAM nécessaire multipliée par 114 et un poids des pages web multiplié par 115 entre 1995 et 2015."},
+{id:"c14",s:"plus",th:"Cycle de vie & ACV",t:"single",q:"Quelles normes encadrent l'Analyse du Cycle de Vie ?",o:["ISO 14040 et ISO 14044","ISO 14021","ISO 27001","ISO 9001"],a:[0],x:"ISO 14040 (principes et cadre) et ISO 14044 (exigences et lignes directrices). ISO 14021 encadre les auto-déclarations (écolabels de type II), ISO 27001 la sécurité de l'information, ISO 9001 la qualité."},
+{id:"c15",s:"plus",th:"Cycle de vie & ACV",t:"order",q:"Remets dans l'ordre les étapes d'une ACV selon l'ISO 14040.",o:["Définition des objectifs et du champ de l'étude","Analyse de l'inventaire","Évaluation de l'impact","Interprétation"],x:"Objectifs et champ (dont l'unité fonctionnelle), inventaire des flux entrants et sortants, évaluation des impacts, puis interprétation. L'interprétation dialogue avec toutes les étapes et débouche sur les applications (éco-conception…)."},
+{id:"c16",s:"plus",th:"Labels & réglementation",t:"multi",q:"Lesquels sont des écolabels de type I (délivrés par un tiers indépendant) ?",o:["TCO Certified","Blue Angel","Ecolabel européen","EPEAT","Energy Star"],a:[0,1,2],x:"TCO, Blue Angel et l'Ecolabel européen sont de type I. EPEAT et Energy Star sont de type II, comme ECMA 370. TCO prend en compte des critères sociaux mais ne couvre ni imprimantes ni serveurs."},
+{id:"c17",s:"plus",th:"Labels & réglementation",t:"single",q:"Laquelle n'est PAS une des 6 substances visées par la directive RoHS de 2002 ?",o:["Le plomb","Le mercure","Le cadmium","Le lithium","Le chrome hexavalent"],a:[3],x:"RoHS limite à environ 0,1 % : plomb, mercure, cadmium, chrome hexavalent, PBB et PBDE (retardateurs de flamme bromés). Les révisions ont élargi les appareils concernés et les substances."},
+{id:"c18",s:"plus",th:"Fin de vie & DEEE",t:"single",q:"Que régit la convention de Bâle (1989) ?",o:["Les mouvements transfrontaliers de déchets dangereux et leur élimination","Les émissions de GES des pays développés","La réparabilité des smartphones","Le travail des enfants dans les mines"],a:[0],x:"Signée le 22 mars 1989 après l'affaire du Khian Sea. Limite : des trafiquants exportent des DEEE déguisés en équipements « à réparer » vers des pays comme le Ghana (Agbogbloshie)."},
+{id:"c19",s:"plus",th:"Fin de vie & DEEE",t:"single",q:"Combien de kilos de DEEE produit-on environ par habitant et par an ?",o:["2 kg","20 kg","200 kg","2 t"],a:[1],x:"Le cours retient environ 20 kg par habitant et par an, et 75 milliards de kg par an. Une grande partie n'est pas collectée correctement et alimente des trafics. À déposer en magasin, en déchetterie ou chez un reconditionneur, jamais avec les ordures ménagères."},
+{id:"c20",s:"plus",th:"Labels & réglementation",t:"single",q:"Depuis quand l'obsolescence programmée est-elle un délit en France ?",o:["2002","Juillet 2015","2021","Elle n'est pas un délit"],a:[1],x:"Depuis la loi de transition énergétique de juillet 2015. Apple a été poursuivi (USA 2017, France 2020) pour des mises à jour qui ralentissaient les iPhone."},
+{id:"c21",s:"plus",th:"Labels & réglementation",t:"single",q:"Depuis quand l'indice de réparabilité est-il obligatoire en France ?",o:["1er janvier 2015","1er janvier 2021","1er janvier 2024","Il n'existe pas"],a:[1],x:"Depuis le 1er janvier 2021. Objectif : faire passer le taux de réparation après panne de 40 % à 60 %. Depuis 2025, il est remplacé par un indice de durabilité pour certains produits (smartphones, TV)."},
+{id:"c22",s:"plus",th:"Sobriété & bonnes pratiques",t:"single",q:"Quelle différence entre Green IT et IT for Green ?",o:["Le Green IT réduit l'impact du numérique ; l'IT for Green utilise le numérique pour réduire l'impact d'autres activités","C'est la même chose","Le Green IT concerne seulement les datacenters","L'IT for Green consiste à compenser ses émissions"],a:[0],x:"Green IT (ou Green for IT) : réduire l'empreinte environnementale, sociale et économique du numérique lui-même, souvent piloté par la DSI. IT for Green : le numérique au service du développement durable."},
+{id:"c23",s:"plus",th:"Datacenters",t:"single",q:"Les serveurs consomment 500 kW. La climatisation consomme 280 kW, les pertes électriques (onduleurs, transformateurs) 50 kW et l'éclairage 20 kW. Quel est le PUE ?",o:["0,59","1,56","1,7","2,5"],a:[2],x:"Total = 500 + 280 + 50 + 20 = 850 kW, donc PUE = 850 / 500 = 1,7. Piège : 1,56 oublie les pertes et l'éclairage ; 0,59 est l'inverse."},
+{id:"c24",s:"plus",th:"Datacenters",t:"single",q:"Quel est le PUE moyen des datacenters en Europe, selon le cours ?",o:["1,0","1,67","2,5","4"],a:[2],x:"Moyenne européenne : 2,5 ; datacenters récents : 1,67. Les meilleurs, avec free cooling ou refroidissement liquide, descendent vers 1,1 à 1,2."},
+{id:"c25",s:"plus",th:"Datacenters",t:"multi",q:"Quelles techniques permettent de baisser le PUE d'un datacenter ?",o:["Free cooling (refroidir avec l'air extérieur)","Confinement des allées froides ou chaudes","Remonter la température de consigne de la salle","Refroidissement liquide des serveurs","Climatiser toute la salle à 16 °C par sécurité"],a:[0,1,2,3],x:"Tout ce qui réduit l'énergie de l'infrastructure fait baisser le PUE : free cooling, confinement des allées, consignes plus chaudes (les serveurs tolèrent bien 25 à 27 °C), refroidissement liquide ou adiabatique, onduleurs efficaces, récupération de chaleur. Sur-climatiser fait l'inverse."},
+{id:"c26",s:"plus",th:"Datacenters",t:"single",q:"Un serveur GPU consomme 11 000 W à pleine charge. Quelle puissance calorifique dégage-t-il ?",o:["3 226 BTU/h","11 000 BTU/h","37 510 BTU/h","375 100 BTU/h"],a:[2],x:"1 W ≈ 3,41 BTU/h, donc 11 000 × 3,41 = 37 510 BTU/h. Le BTU sert à dimensionner le refroidissement : quasiment toute l'énergie électrique consommée finit en chaleur."},
+{id:"c27",s:"plus",th:"Datacenters",t:"single",q:"Le serveur de 11 kW est branché sur 2 PDU Legrand monophasés 16 A (3,7 kW chacun à 230 V). Les PDU suffisent-ils ?",o:["Oui, largement","Non : 2 × 3,7 kW = 7,4 kW, moins que les 11 kW nécessaires","Oui, car un PDU peut tenir 11 kW seul","On ne peut pas le savoir"],a:[1],x:"7,4 kW < 11 kW : il faut plus de PDU ou des PDU triphasés plus puissants, et revoir les disjoncteurs en amont. Côté prises, chaque PDU a 4 sorties C19. C'est l'exercice 12 du TD : 80 % des datacenters ne sont pas dimensionnés pour l'IA."},
+{id:"c28",s:"plus",th:"IA & LLM",t:"order",q:"Classe ces GPU du moins au plus gourmand en puissance (TDP).",o:["V100 (300 W)","A100 (400 W)","H100 / H200 (700 W)","B200 (1 000 W)"],x:"Chaque génération consomme davantage, mais calcule beaucoup plus par watt (format SXM au lieu de PCIe, moins de goulets d'étranglement). Les GH200 et GB200 montent à 1 200 à 1 500 W. Un serveur de 8 H200 consomme environ 11 kW, autant qu'une borne de recharge accélérée."},
+{id:"c29",s:"plus",th:"IA & LLM",t:"single",q:"Quelle formule le cours donne-t-il pour l'énergie (kWh par heure) consommée pendant l'entraînement d'un LLM ?",o:["Pt = PUE × (Pc + Pr + g·Pg) / 1000","Pt = (Pc + Pr) × g / PUE","Pt = PUE / (Pc + Pr + g·Pg)","Pt = Pg × 3,41"],a:[0],x:"Pc = puissance moyenne CPU, Pr = puissance moyenne RAM, g·Pg = puissance moyenne d'un GPU × nombre de GPU, en watts ; on divise par 1000 pour passer en kW (Strubell et al., 2019). L'impact carbone vaut alors IE = Pt × h × Ci (h = heures, Ci = intensité carbone du mix)."},
+{id:"c30",s:"plus",th:"IA & LLM",t:"single",q:"Un datacenter est alimenté à 30 % par du solaire à 30 gCO₂e/kWh et à 70 % par le réseau à 22 gCO₂e/kWh. Quelle est l'intensité carbone moyenne ?",o:["22 gCO₂e/kWh","24,4 gCO₂e/kWh","26 gCO₂e/kWh","52 gCO₂e/kWh"],a:[1],x:"Moyenne pondérée : 0,3 × 30 + 0,7 × 22 = 9 + 15,4 = 24,4 gCO₂e/kWh. C'est la première étape de l'exercice 16 du TD."},
+{id:"c31",s:"plus",th:"IA & LLM",t:"single",q:"Exercice 16 du TD : 8 GPU H200 à 700 W, 2 CPU de 350 W de TDP à 50 %, 8 barrettes de RAM à 10 W, PUE 1,70, 354 h, mix à 24,4 gCO₂e/kWh. Quel est l'impact de l'entraînement ?",o:["52,1 kgCO₂e","79,8 kgCO₂e","88,5 kgCO₂e","88,5 tCO₂e"],a:[2],x:"Pc = 2 × 350 × 0,5 = 350 W ; Pr = 8 × 10 = 80 W ; g·Pg = 8 × 700 = 5 600 W. Pt = 1,7 × 6 030 / 1000 = 10,25 kW. Énergie = 10,25 × 354 ≈ 3 629 kWh. IE = 3 629 × 24,4 ≈ 88 500 g ≈ 88,5 kgCO₂e. Pièges : 52,1 kg oublie le PUE, 79,8 kg n'utilise que 22 g, 88,5 t oublie la conversion des grammes."},
+{id:"c32",s:"plus",th:"IA & LLM",t:"single",q:"Combien a coûté l'entraînement de GPT-3, selon le cours ?",o:["12,9 MWh et 5,5 tCO₂","1 287 MWh et environ 550 tCO₂","128 700 MWh et 55 000 tCO₂","Rien, il a été entraîné sur des énergies renouvelables"],a:[1],x:"1 287 MWh pour l'entraînement, soit environ 550 tonnes de CO₂, sur l'équivalent de 30 000 GPU V100. Pourtant l'entraînement ne représente qu'environ 10 % de l'impact global : le reste vient de l'inférence."},
+{id:"c33",s:"plus",th:"IA & LLM",t:"single",q:"Quelle part de l'impact global d'un LLM comme ChatGPT est due à l'inférence (l'utilisation) ?",o:["Environ 10 %","Environ 50 %","Environ 90 %","0 %"],a:[2],x:"Environ 90 %. Une requête texte sur ChatGPT émet 4 à 6 fois plus qu'une recherche Google, multipliée par des milliards de requêtes."},
+{id:"c34",s:"plus",th:"IA & LLM",t:"single",q:"Mistral AI a publié la première ACV d'un LLM. Quelle empreinte donne-t-elle pour une réponse de 400 tokens ?",o:["Environ 1,14 gCO₂e","Environ 114 gCO₂e","Environ 1,14 kgCO₂e","Environ 0,0001 gCO₂e"],a:[0],x:"1,14 gCO₂e pour 400 tokens. L'étude s'appuie sur la méthode Frugal AI de l'AFNOR et sur les normes ISO 14040 à 14044. Il n'existe pas encore de norme spécifique à l'ACV des LLM."},
+{id:"c35",s:"plus",th:"IA & LLM",t:"single",q:"Sur quelle machine le LLM BLOOM (176 milliards de paramètres) a-t-il été entraîné ?",o:["Le supercalculateur Jean Zay, en France","Un cluster Azure aux États-Unis","Des TPU Google","Un cluster de V100 en Chine"],a:[0],x:"Jean Zay (CNRS/IDRIS, France), sur des A100 80 Go, pendant 118 jours (environ 1,08 million d'heures GPU). Le mix électrique français, environ 57 gCO₂e/kWh, explique en partie son empreinte bien plus faible que GPT-3."},
+{id:"c36",s:"plus",th:"IA & LLM",t:"single",q:"Dans l'étude BLOOM, quelle part de l'énergie mesurée sert réellement à exécuter le code sur les GPU ?",o:["Environ 100 %","Environ 54 %","Environ 13 %","Environ 90 %"],a:[1],x:"Environ 54 % (consommation dynamique). Le reste : environ 32 % pour la consommation au repos (machines allumées mais inactives) et 13,5 % pour l'infrastructure (refroidissement, réseau…). Au total, environ 50,5 tCO₂e, dont 24,7 t pour la consommation dynamique."},
+{id:"c37",s:"plus",th:"IA & LLM",t:"multi",q:"Quelles actions réduisent l'impact de l'IA (Frugal AI) ?",o:["Alimenter les datacenters en énergies renouvelables","Utiliser des GPU ou TPU récents (meilleur ratio performance/watt)","Choisir des modèles et algorithmes moins gourmands","Sensibiliser à un usage raisonné","Toujours prendre le plus gros modèle disponible"],a:[0,1,2,3],x:"Le cours estime qu'on peut diviser les émissions par 100, voire 1 000, en combinant ces leviers. L'impact varie énormément d'un modèle à l'autre."},
+{id:"c38",s:"plus",th:"Réseaux & terminaux",t:"single",q:"Quel élément constitue le principal impact d'un équipement terminal ?",o:["La dalle d'écran","Le câble d'alimentation","L'emballage","Le système d'exploitation"],a:[0],x:"Les dalles d'écran : plus l'écran est grand, plus l'impact est élevé, et la consommation électrique augmente de façon exponentielle avec la taille. D'où le conseil : limiter la taille des écrans."},
+{id:"c39",s:"plus",th:"Réseaux & terminaux",t:"single",q:"Tous les combien de temps un Français change-t-il de smartphone en moyenne ?",o:["Tous les 6 mois","Tous les 20 mois","Tous les 5 ans","Tous les 10 ans"],a:[1],x:"Tous les 20 mois environ, et 88 % des Français changent de smartphone alors qu'il fonctionne encore (obsolescence psychologique). Refuser ou retarder un achat, c'est éviter une fabrication."},
+{id:"c40",s:"plus",th:"Sobriété & bonnes pratiques",t:"order",q:"Remets dans l'ordre de priorité la démarche environnementale en mode projet.",o:["Éviter","Réduire","Compenser"],x:"On évite d'abord (ne pas faire, ne pas acheter), puis on réduit ce qui reste, et on compense en dernier recours seulement."},
+{id:"c41",s:"plus",th:"Énergie & climat",t:"order",q:"Classe ces sources d'électricité de la plus émettrice à la moins émettrice en gCO₂e/kWh sur leur cycle de vie.",o:["Charbon (environ 820)","Gaz (environ 490)","Solaire photovoltaïque (environ 40 à 50)","Nucléaire (environ 12)"],x:"Ordres de grandeur médians du GIEC sur le cycle de vie. L'éolien est au niveau du nucléaire (environ 11 à 12). Les chiffres exacts varient selon les études ; l'ordre, lui, est stable.",w:"Valeurs GIEC, pas celles du cours. Si ton prof a donné d'autres chiffres, garde l'ordre et prends les siens."},
+{id:"c42",s:"plus",th:"Énergie & climat",t:"single",q:"Quelle est la principale source de production d'électricité dans le monde ?",o:["Le charbon","Le pétrole","Le nucléaire","L'hydroélectricité"],a:[0],x:"Le charbon est la 1re source d'électricité dans le monde, alors que le pétrole est la 1re source d'énergie primaire (mobilité). Électricité ≠ énergie primaire."},
+{id:"c43",s:"plus",th:"Ressources & métaux",t:"multi",q:"Lesquelles sont des ressources abiotiques ?",o:["L'eau","La lumière du soleil","Les minerais","Le sol","Le coton"],a:[0,1,2,3],x:"Abiotique : non vivant et présent naturellement (eau, air, lumière, sol, minerais). Le coton, comme le bois, est issu du vivant : biotique."},
+{id:"c44",s:"plus",th:"Cycle de vie & ACV",t:"single",q:"Fiche carbone du portable Fujitsu Lifebook U7412 (TD) : quel outil a servi à l'établir ?",o:["PAIA (Product Attribute to Impact Algorithm), du MIT","Une ACV complète ISO 14044 vérifiée par un tiers","Le calculateur ML CO2 Impact","EPEAT"],a:[0],x:"PAIA, développé par le MIT, estime l'empreinte à partir des caractéristiques du produit. On obtient environ 464 kgCO₂e avec une forte incertitude (±91 kg, fourchette de 260 à 950) : ce sont des estimations, pas des mesures."},
+{id:"c45",s:"plus",th:"Labels & réglementation",t:"single",q:"Déclaration ECMA du switch HPE Aruba 8360 (TD) : combien de temps après la fin de commercialisation les pièces détachées restent-elles disponibles ?",o:["2 ans","3 ans","5 ans","10 ans"],a:[2],x:"5 ans pour les pièces détachées (3 ans pour le service). Le produit est déclaré conforme à RoHS. C'est une auto-déclaration, donc un écolabel de type II."},
+{id:"c46",s:"plus",th:"Cycle de vie & ACV",t:"single",q:"Dans l'ACV d'un PC étudiée en TD (chercheurs coréens), quelle étape est significative pour presque toutes les catégories d'impact ?",o:["La pré-fabrication (matières premières et composants)","Le transport","La fin de vie","L'emballage"],a:[0],x:"La pré-fabrication (matières premières, composants électroniques) pèse sur presque tous les indicateurs, sauf la toxicité humaine. L'étude compare un taux de recyclage réel de 46 % à un scénario idéal de 100 %."},
+{id:"c47",s:"plus",th:"Énergie & climat",t:"single",q:"De combien les températures moyennes ont-elles augmenté, selon le cours ?",o:["+0,5 °C en France et dans le monde","+1,8 °C en France et +1,2 °C dans le monde","+3 °C en France et +2 °C dans le monde","Elles n'ont pas changé"],a:[1],x:"+1,8 °C en France métropolitaine et +1,2 °C dans le monde depuis l'ère préindustrielle. Les émissions de CO₂ ont été multipliées par 2,4 en 50 ans."},
+{id:"c48",s:"plus",th:"Énergie & climat",t:"single",q:"L'Anthropocène désigne :",o:["L'époque où les activités humaines ont une incidence globale significative sur l'écosystème terrestre","La période de la découverte du feu","Une norme d'éco-conception","Le premier choc pétrolier"],a:[0],x:"On le fait souvent débuter avec la révolution industrielle (XIXe siècle), quand l'homme commence à exploiter massivement les ressources abiotiques. Au Moyen Âge, le bois couvrait 95 % des besoins énergétiques."},
+{id:"c49",s:"plus",th:"Sobriété & bonnes pratiques",t:"single",q:"La conception responsable de services numériques (CoRSeN), c'est :",o:["Intégrer l'impact environnemental dès la conception, sur tout le cycle de vie du service","Compenser les émissions d'un site web en plantant des arbres","Héberger un site dans un datacenter avec un bon PUE","Imprimer moins"],a:[0],x:"On agit dès le début de la conception pour actionner les bons leviers. Le cours cite un service dont le poids a été divisé par 700 en supprimant le superflu."},
+{id:"c50",s:"plus",th:"Sobriété & bonnes pratiques",t:"multi",q:"Quels gestes vont dans le sens de la sobriété numérique ?",o:["Prolonger la durée de vie de ses équipements","Préférer le Wi-Fi à la 4G/5G quand c'est possible","Couper sa box et ses appareils en veille la nuit","Acheter reconditionné","Changer de smartphone dès qu'un nouveau modèle sort"],a:[0,1,2,3],x:"Allonger la durée de vie est le levier n° 1, puisque la fabrication domine. Le Wi-Fi consomme bien moins que le réseau cellulaire (×20), et un appareil en veille consomme encore 20 à 40 % de sa consommation en marche (ADEME)."}
+];
+
+const NOTES=[
+["DS questions lance","Ambigu : « Lance » est sans doute ton prof, et son TD a 70 questions, comme le pool. Q4 du TD mise en question.",1],
+["Écolabel de type 2","Auto-déclaration ISO 14021 (EPEAT, ECMA, Energy Star).",0],
+["Le tantale, minerai précieux ?","Oui pour ton cours. Nuance : métal critique au sens strict.",1],
+["Charbon, énergie la plus utilisée en 2020 ?","Non, c'est le pétrole (30 % contre 28 %). Mais le charbon est la 1re source d'électricité.",1],
+["Pas un des 5 R","Ton cours : Refuser, Réduire, Réparer, Réutiliser, Recycler. Reconditionner n'en fait pas partie.",1],
+["Allée froide, allée chaude, côté switch","Graphique absent du PDF (slides 69 à 71) : reconstitué, à vérifier.",1],
+["Calcul du PUE","Énergie totale ÷ énergie IT. Deux questions de calcul.",0],
+["Classement énergie","Vague : par part du mix (essai) et par intensité carbone (complément).",1],
+["Or dans 1 t de DEEE","200 g selon le cours.",0],
+["Plus grande mine de cobalt","RDC (Katanga), environ 70 % de la production.",0],
+["Classement fabrication / consommation","Interprété comme la hiérarchie des 6 impacts du cours.",1],
+["Pas une ressource abiotique","Le bois, comme tu l'avais noté.",0],
+["Graphique de phase IA","Graphique non retrouvé : entraînement (plateau) contre inférence (pics).",1],
+["Texte 4G ou Wi-Fi","Probablement le chapitre de Courboulay lu en TD : il privilégie le Wi-Fi.",1],
+["Ordre croissant des impacts","Ta note était l'ordre décroissant. Croissant : Datacenters < Réseaux < Terminaux.",1]
+];
+
+const $=s=>document.querySelector(s);
+const KEY="qcm-ci-v1";
+let store={rev:[]};
+try{store=JSON.parse(localStorage.getItem(KEY))||store}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const rev=()=>new Set(store.rev);
+const setRev=(id,on)=>{const r=rev();on?r.add(id):r.delete(id);store.rev=[...r];save()};
+const THS=[...new Set(Q.map(q=>q.th))];
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>(Math.round(n*100)/100).toLocaleString("fr-FR");
+
+/* ---------- figures ---------- */
+function figAisles(){
+  const rack=(x,y)=>`<rect x="${x}" y="${y}" width="58" height="40" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><rect x="${x+6}" y="${y+16}" width="46" height="4" fill="var(--mut)"/>`;
+  let r="";for(let i=0;i<7;i++){r+=rack(120+i*66,62)+rack(120+i*66,158)}
+  const arr=(x,y1,y2)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#ah)"/>`;
+  let a="";for(let i=0;i<7;i++){const x=149+i*66;a+=arr(x-7,128,50)+arr(x+7,132,210)}
+  const lab=(y,t)=>`<text x="14" y="${y}" font-size="19" font-weight="600">${t}</text>`;
+  return `<svg viewBox="0 0 600 260" role="img" aria-label="Deux rangées de baies vues de dessus, trois allées A, B, C, flèches d'air allant de l'allée B vers les allées A et C"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+  <rect x="110" y="8" width="480" height="48" fill="color-mix(in srgb,var(--mut) 10%,transparent)"/><rect x="110" y="104" width="480" height="52" fill="color-mix(in srgb,var(--mut) 10%,transparent)"/><rect x="110" y="200" width="480" height="52" fill="color-mix(in srgb,var(--mut) 10%,transparent)"/>
+  ${lab(37,"Allée A")}${lab(85,"Rangée 1")}${lab(135,"Allée B")}${lab(183,"Rangée 2")}${lab(231,"Allée C")}${r}${a}</svg>`;
+}
+function figAI(){
+  let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  let p1="";for(let x=60;x<=580;x+=8){let y=36+rnd()*6;if(x>230&&x<240)y=80;if(x>420&&x<430)y=78;p1+=`${x},${y.toFixed(1)} `}
+  let p2="";for(let x=60;x<=580;x+=6){let y=262-rnd()*10;if(rnd()>.8)y=262-40-rnd()*60;p2+=`${x},${y.toFixed(1)} `}
+  const ax=(y,t)=>`<line x1="56" y1="${y}" x2="584" y2="${y}" stroke="var(--mut)"/><line x1="56" y1="${y-100}" x2="56" y2="${y}" stroke="var(--mut)"/><text x="586" y="${y+18}" font-size="14" text-anchor="end" fill="var(--mut)">temps →</text><text x="8" y="${y-50}" font-size="16" font-weight="600">${t}</text>`;
+  return `<svg viewBox="0 0 600 300" role="img" aria-label="Courbe 1 : plateau haut et continu. Courbe 2 : faible avec des pics irréguliers.">
+  ${ax(120,"1")}${ax(270,"2")}<text x="62" y="18" font-size="14" fill="var(--mut)">Puissance GPU</text><text x="62" y="166" font-size="14" fill="var(--mut)">Puissance GPU</text>
+  <polyline points="${p1}" fill="none" stroke="var(--cold)" stroke-width="2.5"/><polyline points="${p2}" fill="none" stroke="var(--hot)" stroke-width="2"/></svg>`;
+}
+const FIG={aisles:figAisles,ai:figAI};
+
+/* ---------- home ---------- */
+function pool(){
+  const e=$("#f-essai").checked,p=$("#f-plus").checked,r=$("#f-rev").checked,th=$("#f-th").value,R=rev();
+  return Q.filter(q=>((e&&q.s==="essai")||(p&&q.s==="plus")||(r&&R.has(q.id)))&&(!th||q.th===th));
+}
+function renderHome(){
+  const R=rev();
+  $("#n-essai").textContent=Q.filter(q=>q.s==="essai").length;
+  $("#n-plus").textContent=Q.filter(q=>q.s==="plus").length;
+  $("#n-rev").textContent=R.size;
+  $("#stats").innerHTML=[[Q.length,"questions"],[Q.filter(q=>q.s==="essai").length,"vues au 1er essai"],[Q.filter(q=>q.s==="plus").length,"complémentaires"],[R.size,"à revoir"]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
+  updHint();
+}
+function updHint(){
+  const n=pool().length,ex=$("#f-mode").value==="exam";
+  const k=ex?Math.min(20,n):(+$("#f-n").value||n);
+  $("#pool-hint").textContent=n?`${Math.min(k,n)} question${Math.min(k,n)>1?"s":""} tirée${Math.min(k,n)>1?"s":""} parmi ${n} disponibles.`:"Aucune question ne correspond à ces filtres.";
+  $("#start").disabled=!n;
+  $("#f-n").disabled=ex;
+}
+$("#f-th").innerHTML=`<option value="">Tous les thèmes</option>`+THS.map(t=>`<option>${t}</option>`).join("");
+$("#notes").innerHTML=NOTES.map(([t,d,w],i)=>`<li><span class="n">${i+1}</span><div><b>${t}</b><span class="tag ${w?"w":"c"}">${w?"à vérifier":"confirmé"}</span></div><p>${d}</p></li>`).join("");
+["#f-essai","#f-plus","#f-rev","#f-th","#f-mode","#f-n"].forEach(s=>$(s).addEventListener("change",updHint));
+$("#reset-rev").addEventListener("click",()=>{store.rev=[];save();renderHome()});
+
+/* ---------- session ---------- */
+let S=null,timer=null;
+function show(v){["#home","#quiz","#res"].forEach(s=>$(s).hidden=s!==v);window.scrollTo(0,0)}
+function makeItem(q){
+  if(q.t==="order"){let p=shuf(q.o.map((_,i)=>i));let g=0;while(p.every((v,i)=>v===i)&&g++<5)p=shuf(p);return{id:q.id,perm:p}}
+  return{id:q.id,perm:shuf(q.o.map((_,i)=>i))};
+}
+function start(ids,mode,pen){
+  const list=ids.map(id=>makeItem(byId[id]));
+  S={mode,pen,items:list,i:0,ans:{},done:false,end:mode==="exam"?Date.now()+20*60000:0,ids,cur:null};
+  show("#quiz");if(timer)clearInterval(timer);if(mode==="exam")timer=setInterval(tick,1000);renderQ();
+}
+function startFromHome(){
+  const p=pool();if(!p.length)return;const mode=$("#f-mode").value;
+  let n=mode==="exam"?20:(+$("#f-n").value||p.length);
+  start(shuf(p).slice(0,n).map(q=>q.id),mode,+$("#f-pen").value);
+}
+$("#start").addEventListener("click",startFromHome);
+function tick(){
+  if(!S||S.done)return;const left=Math.max(0,S.end-Date.now());const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
+  const el=$("#live");el.textContent=`⏱ ${m}:${String(s).padStart(2,"0")}`;el.classList.toggle("low",left<120000);
+  if(!left)finish();
+}
+function pts(){let p=0;for(const k in S.ans)p+=S.ans[k].p;return p}
+function renderBar(){
+  const n=S.items.length;$("#pos").textContent=`${Math.min(S.i+1,n)} / ${n}`;
+  $("#prog").style.width=`${(Object.keys(S.ans).length/n)*100}%`;
+  if(S.mode==="train"){const a=Object.values(S.ans),p=pts();$("#live").textContent=`${fmt(p)} pt${Math.abs(p)>1?"s":""} / ${a.length}`;$("#live").classList.toggle("low",p<0)}else tick();
+}
+function renderQ(){
+  const it=S.items[S.i],q=byId[it.id];S.cur={sel:new Set(),order:it.perm.slice()};
+  renderBar();
+  const kind=q.t==="multi"?"Plusieurs réponses possibles":q.t==="order"?"Remets dans l'ordre avec les flèches":"Une seule réponse";
+  const flagged=rev().has(q.id);
+  let body="";
+  if(q.t==="order")body=`<ol class="ord" id="ord"></ol>`;
+  else body=`<ul class="opts" role="${q.t==="multi"?"group":"radiogroup"}">${it.perm.map((oi,k)=>`<li><label class="opt" data-k="${k}"><input type="${q.t==="multi"?"checkbox":"radio"}" name="o" id="o${k}" value="${oi}"><span>${q.o[oi]}</span></label></li>`).join("")}</ul>`;
+  $("#qcard").innerHTML=`<div class="meta"><span class="${q.s==="essai"?"essai":""}">${q.s==="essai"?"Vue au 1er essai":"Complémentaire"}</span><span>${q.th}</span></div>
+  ${q.ctx?`<p class="ctx">${q.ctx}</p>`:""}<h2 class="qtext">${q.q}</h2><p class="qsub">${kind}</p>
+  ${q.fig?`<div class="fig">${FIG[q.fig]()}</div>`:""}${body}
+  <div class="acts"><button class="btn main" id="val" ${q.t==="order"?"":"disabled"}>Valider</button>${S.mode==="exam"?`<button class="btn" id="skip">Passer</button>`:""}<button class="btn small flag" id="flag" aria-pressed="${flagged}">${flagged?"★ À revoir":"☆ À revoir"}</button></div><div id="fb"></div>`;
+  if(q.t==="order")drawOrd(q,false);
+  else $("#qcard").querySelectorAll(".opts input").forEach(inp=>inp.addEventListener("change",()=>{
+    if(q.t==="single")S.cur.sel=new Set([+inp.value]);else{inp.checked?S.cur.sel.add(+inp.value):S.cur.sel.delete(+inp.value)}
+    $("#qcard").querySelectorAll(".opt").forEach(l=>l.classList.toggle("sel",l.querySelector("input").checked));
+    $("#val").disabled=!S.cur.sel.size;
+  }));
+  $("#val").addEventListener("click",validate);
+  $("#skip")?.addEventListener("click",()=>{S.ans[q.id]={ok:false,skip:true,p:0,sel:[]};next()});
+  $("#flag").addEventListener("click",e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";setRev(q.id,on);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"★ À revoir":"☆ À revoir";S.cur.manual=true});
+}
+function drawOrd(q,locked,res){
+  const o=S.cur.order;
+  $("#ord").innerHTML=o.map((oi,k)=>`<li class="${res?(oi===k?"good":"wrong"):""}"><span>${q.o[oi]}</span>${locked?"<span></span>":`<span class="mv"><button data-k="${k}" data-d="-1" aria-label="Monter" ${k?"":"disabled"}>▲</button><button data-k="${k}" data-d="1" aria-label="Descendre" ${k<o.length-1?"":"disabled"}>▼</button></span>`}</li>`).join("");
+  if(!locked)$("#ord").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const k=+b.dataset.k,j=k+(+b.dataset.d);[o[k],o[j]]=[o[j],o[k]];drawOrd(q,false);$(`#ord button[data-k="${j}"][data-d="${b.dataset.d}"]`)?.focus()}));
+}
+function correctText(q){return q.t==="order"?q.o.map((t,i)=>`${i+1}. ${t}`).join(" → "):q.a.map(i=>q.o[i]).join(" · ")}
+function validate(){
+  const it=S.items[S.i],q=byId[it.id];let ok,sel;
+  if(q.t==="order"){sel=S.cur.order.slice();ok=sel.every((v,i)=>v===i)}
+  else{sel=[...S.cur.sel].sort();const a=q.a.slice().sort();ok=sel.length===a.length&&sel.every((v,i)=>v===a[i])}
+  const p=ok?1:-S.pen;
+  S.ans[q.id]={ok,sel,p,skip:false};
+  if(!ok)setRev(q.id,true);else if(!S.cur.manual)setRev(q.id,false);
+  if(S.mode==="exam"){next();return}
+  // feedback
+  $("#qcard").querySelectorAll("input").forEach(i=>i.disabled=true);
+  $("#qcard").querySelectorAll(".opt").forEach(l=>{const v=+l.querySelector("input").value;l.classList.add("lock");if(q.a&&q.a.includes(v))l.classList.add("good");else if(l.querySelector("input").checked)l.classList.add("wrong")});
+  if(q.t==="order")drawOrd(q,true,true);
+  const last=S.i===S.items.length-1;
+  $("#fb").innerHTML=`<div class="fb ${ok?"ok":"ko"}"><h3>${ok?"Bonne réponse · +1 point":"Pas tout à fait"+(S.pen?` · −${fmt(S.pen)} point`:"")}</h3>${ok?"":`<p class="ans">Réponse attendue : ${correctText(q)}</p>`}<p>${q.x}</p>${q.w?`<div class="warn"><b>À vérifier dans ton cours.</b> ${q.w}</div>`:""}</div>`;
+  const v=$("#val");v.textContent=last?"Voir le résultat":"Question suivante";v.disabled=false;v.replaceWith(v.cloneNode(true));$("#val").addEventListener("click",next);$("#val").focus();
+  const fl=$("#flag"),f=rev().has(q.id);fl.setAttribute("aria-pressed",f);fl.textContent=f?"★ À revoir":"☆ À revoir";
+  renderBar();
+}
+function next(){if(S.i<S.items.length-1){S.i++;renderQ();window.scrollTo(0,0)}else finish()}
+function finish(){
+  if(timer){clearInterval(timer);timer=null}
+  S.done=true;S.items.forEach(it=>{if(!S.ans[it.id])S.ans[it.id]={ok:false,skip:true,p:0,sel:[]}});
+  renderRes();show("#res");renderHome();
+}
+
+/* ---------- results ---------- */
+function renderRes(){
+  const n=S.items.length,a=S.items.map(it=>S.ans[it.id]);const good=a.filter(x=>x.ok).length,sk=a.filter(x=>x.skip).length,bad=n-good-sk;
+  const p=pts();const on20=Math.max(0,p)/n*20;
+  $("#r-big").innerHTML=`${fmt(on20)}<small> / 20</small>`;
+  $("#r-title").textContent=on20>=16?"Très solide":on20>=12?"Bien, encore quelques points à revoir":on20>=8?"En progrès : rejoue tes erreurs":"À retravailler : commence par les erreurs";
+  $("#r-sub").textContent=`${good} juste${good>1?"s":""}, ${bad} fausse${bad>1?"s":""}${sk?`, ${sk} sans réponse`:""}`+(S.pen?` · ${fmt(p)} point${Math.abs(p)>1?"s":""} sur ${n}, avec −${fmt(S.pen)} par erreur (${bad} × −${fmt(S.pen)} = −${fmt(bad*S.pen)})`:"");
+  const t={};S.items.forEach(it=>{const q=byId[it.id];t[q.th]=t[q.th]||[0,0];t[q.th][1]++;if(S.ans[it.id].ok)t[q.th][0]++});
+  $("#r-th").innerHTML=Object.entries(t).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).map(([k,[g,m]])=>`<div class="th"><span>${k}</span><div class="tr"><i class="${g/m<.6?"lo":""}" style="width:${g/m*100}%"></i></div><b>${g} / ${m}</b></div>`).join("");
+  $("#r-wrong").disabled=!(bad+sk);$("#r-wrong").textContent=`Rejouer les erreurs (${bad+sk})`;
+  renderCorr();
+}
+function ansText(q,r){
+  if(r.skip)return"Sans réponse";
+  if(q.t==="order")return r.sel.map((i,k)=>`${k+1}. ${q.o[i]}`).join(" → ");
+  return r.sel.map(i=>q.o[i]).join(" · ");
+}
+function renderCorr(){
+  const only=$("#r-only").checked;
+  $("#r-corr").innerHTML=S.items.map((it,k)=>{const q=byId[it.id],r=S.ans[it.id];if(only&&r.ok)return"";
+    return `<div class="ci ${r.ok?"":r.skip?"sk":"ko"}"><h3>${k+1}. ${q.q}</h3>${r.ok?"":`<p class="you">Ta réponse : ${ansText(q,r)}</p>`}<p class="right">${r.ok?"Juste : ":"Réponse : "}${correctText(q)}</p><p class="x">${q.x}</p>${q.w?`<div class="warn"><b>À vérifier.</b> ${q.w}</div>`:""}</div>`}).join("")||`<p class="hint">Aucune erreur, bravo.</p>`;
+}
+$("#r-only").addEventListener("change",renderCorr);
+$("#r-again").addEventListener("click",()=>start(shuf(S.ids),S.mode,S.pen));
+$("#r-wrong").addEventListener("click",()=>{const w=S.items.filter(it=>!S.ans[it.id].ok).map(it=>it.id);if(w.length)start(shuf(w),"train",S.pen)});
+$("#r-home").addEventListener("click",()=>{show("#home");renderHome()});
+
+renderHome();
+$("#nojs").remove();
+}
+</script>
+</body>
+</html>
